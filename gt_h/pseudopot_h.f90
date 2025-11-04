@@ -58,7 +58,7 @@ integer :: is,ic,ip,jp,nt,na,ikb,info
 integer(k15) :: N_Gvec, N_k_pts,i,j,n,nnpw,npw
 integer(k15) :: max_mill_1, max_mill_2,max_mill_3, min_mill_1, min_mill_2, min_mill_3
 integer(k15), allocatable :: miller(:,:), ind_miller(:,:,:), miller_2D(:,:), ind_miller_2D(:,:)
-integer(k15), allocatable :: N_projs(:), N_PW(:), ityp(:), ind_cube(:), ind_kG(:,:)
+integer, allocatable :: N_projs(:), N_PW(:), ityp(:), ind_cube(:), ind_kG(:,:)
 integer, allocatable :: ind_kx(:), ind_bnd(:), inds(:)
 
 real(dp) :: a_1(3),a_2(3),a_3(3)
