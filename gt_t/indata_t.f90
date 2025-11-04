@@ -570,7 +570,7 @@ CONTAINS
     !   end do
     !end do
     
-    magnetic='F'
+    magnetic=.FALSE.
     updw='ni'
     READ(*,NML=indata_basis)
     if(magnetic)then

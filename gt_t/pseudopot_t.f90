@@ -998,13 +998,13 @@ write(*,*)
 
 open(unit=13,file=TRIM(input_file_DFPT),status='unknown')
 read(13,'(A)') comment !'nbnd='
-read(13,'(I)')nbnd
+read(13,'(I4)')nbnd
 write(*,*)comment, nbnd
 read(13,'(A)') comment !'nmodes='
-read(13,'(I)')nqmodes
+read(13,'(I4)')nqmodes
 write(*,*)comment, nqmodes
 read(13,'(A)') comment !'nqs='
-read(13,'(I)')nqs
+read(13,'(I4)')nqs
 write(*,*)comment, nqs
 nadd=nqs
 
@@ -1062,7 +1062,7 @@ do jx=1,nqx
    iq=jx+(jyz-1)*nqx ! it supposes that iq = jx+(jyz-1)*nqx
    
    read(13,'(A)') comment !'nksq='
-   read(13,'(I)')nksq
+   read(13,'(I4)')nksq
    write(*,*)comment, nksq
 
    read(13, '(a3,3e20.10)') comment, tmp1, tmp2, tmp3! x_q(1:3, iq)
@@ -1130,9 +1130,9 @@ do jx=1,nqx
    END DO
 
 
-   DO irr = 1, nkread !ciclo sui punti k della base UCRBF (kx,ky,kz)
-      READ(13,'(i,a6)')i,comment!,kread(1,irr) !legge kx
-      READ(13,'(4X,A3,3e20.10)') ,comment,tmp1,tmp2,tmp3
+   DO irr = 1, nkread !ciclo sui punti k della base UCRBF (kx,ky,kz) 
+      READ(13,'(I4,a6)')i,comment!,kread(1,irr) !legge kx
+      READ(13,'(4X,A3,3e20.10)') comment,tmp1,tmp2,tmp3
       write(*,*)comment,tmp1,tmp2,tmp3
       READ(13,'(I2,A5,3e20.10)') nn,comment,tmp1,tmp2,tmp3
       write(*,*)comment,tmp1,tmp2,tmp3
