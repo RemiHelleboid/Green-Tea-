@@ -2,16 +2,16 @@
 # This Makefile is adapted to work with either ifort or gfortran.
 ####
 
-#FC90 = gfortran                                                                        # uncomment this line if you use gfortran
-FC90 = ifort                                                                          # uncomment this line if you use ifort
+FC90 = gfortran                                                                        # uncomment this line if you use gfortran
+# FC90 = ifort                                                                          # uncomment this line if you use ifort
 
 # COMPILATION OPTIONS
 
-#F90_FLAGS =  -O3 -cpp -fopenmp -ffree-line-length-300 -J$(MODDIR)                      # uncomment this line if you use gfortran
-F90_FLAGS = -qopenmp -O3 -traceback -fpp -I$(MODDIR) -module $(MODDIR)                           # uncomment this line if you use ifort
+F90_FLAGS =  -O3 -cpp -fopenmp -ffree-line-length-300 -I$(MODDIR) -J$(MODDIR)                      # uncomment this line if you use gfortran
+# F90_FLAGS = -qopenmp -O3 -traceback -fpp -I$(MODDIR) -module $(MODDIR)                           # uncomment this line if you use ifort
 #F90_FLAGS =  -check all -traceback -warn noexternal -fstack-protector -assume protect_parens -implicitnone -qopenmp -fpp -I$(MODDIR) -module $(MODDIR) 
 # Library options in general
-MKL_IFORT=/opt/intel/oneapi/mkl/latest/lib/intel64  
+MKL_IFORT=/usr/lib/x86_64-linux-gnu/mkl 
 LIBS=-L$(MKL_IFORT) -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lmkl_lapack95_lp64 -lpthread
 LIBS=-L$(MKL_IFORT) -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lmkl_lapack95_lp64 -lpthread
 
